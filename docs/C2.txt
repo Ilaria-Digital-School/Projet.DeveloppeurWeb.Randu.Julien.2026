@@ -1,1 +1,19 @@
-Voir la maquette à main levée, transmise par e-mail
+Exercice C2: Maquetter des interfaces utilisateur web ou web mobile
+
+------------------------------------------------------
+
+Exemple de maquette réaliser a main levée (voir prevuve C2):
+
+index.html --> accueil de l'application RésaHôtel. Depuis cet espace, l'utilisateur peut naviguer entre les différentes pages
+et voir les différentes rubriques
+
+a propos.html --> permet à l'utilisateur de voir les informations concernant l'entreprise derrière l'application et le but de cette
+application de réservation
+
+contact.html --> permet à un utilisateur de nous contacter et de nous trouver si besoin
+
+formulaire d'inscription.html --> permet à un utilisateur ou à un prestataire de s'inscrire afin de réserver
+s'il s'agit d'un client ou de proposer son hôtel s'il s'agit d'un prestataire
+
+paiement.html --> permet à l'utilisateur de payer sa réservation
+
