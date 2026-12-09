@@ -17,7 +17,7 @@
 //sauvegarde en clair dans le localStorage avec le mot de passe visible
 
 // function ajouterAdmin() {
-//     const admin = new Utilisateur("Randu", "Julien", "0605132521", "randu.julien@gmail.com", "admin1234", "homme", [], "France", "Admin");
+//     const admin = new Utilisateur("Nom", "Prenom", "N) telephone", "adresse mail", "Mot de passe", "genre", [], "Pays", "Rôle");
 
 //     const utilisateurs = JSON.parse(localStorage.getItem("utilisateurs")) || [];
 
@@ -61,6 +61,23 @@
 // }
 
 //Création du client / //Creation of the client
+
+function validationEmail(champId, messageId) {
+    const champEmail = document.getElementById(champId);
+    const messageErreur = document.getElementById(messageId);
+    if (!champEmail || !messageErreur) return;
+
+    function afficherErreurEmail() {
+        const formatInvalide = champEmail.value !== "" && champEmail.validity.typeMismatch;
+        messageErreur.textContent = formatInvalide
+            ? "Veuillez saisir une adresse e-mail valide contenant « @ »."
+            : "";
+        champEmail.setAttribute("aria-invalid", formatInvalide ? "true" : "false");
+    }
+
+    champEmail.addEventListener("input", afficherErreurEmail);
+    champEmail.addEventListener("invalid", afficherErreurEmail);
+}
 
 function sInscrire() {
     const inscriptionForm = document.getElementById("inscription-form");
@@ -162,6 +179,7 @@ function seConnecter() {
 
 
   document.addEventListener("DOMContentLoaded", () => {
+    validationEmail("email", "email-error");
     sInscrire();
     seConnecter();
 });

@@ -2,7 +2,7 @@ Exercice C2: Maquetter des interfaces utilisateur web ou web mobile
 
 ------------------------------------------------------
 
-Exemple de maquette réaliser a main levée (voir prevuve C2):
+Exemple de maquette réaliser a main levée (voir preuve C2):
 
 index.html --> accueil de l'application RésaHôtel. Depuis cet espace, l'utilisateur peut naviguer entre les différentes pages
 et voir les différentes rubriques

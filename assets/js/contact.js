@@ -9,6 +9,22 @@ class Contact {
     }
 }
 
+function validationEmail() {
+    const champEmail = document.getElementById("email");
+    const messageErreur = document.getElementById("email-error");
+
+    function afficherErreurEmail() {
+        const formatInvalide = champEmail.value !== "" && champEmail.validity.typeMismatch;
+        messageErreur.textContent = formatInvalide
+            ? "Veuillez saisir une adresse e-mail valide contenant « @ »."
+            : "";
+        champEmail.setAttribute("aria-invalid", formatInvalide ? "true" : "false");
+    }
+
+    champEmail.addEventListener("input", afficherErreurEmail);
+    champEmail.addEventListener("invalid", afficherErreurEmail);
+}
+
 //Fonction pour envoyer un message
 //Function to send a message
 function envoieMessage() {
@@ -39,4 +55,5 @@ function envoieMessage() {
     })
 }
 
+validationEmail();
 envoieMessage();

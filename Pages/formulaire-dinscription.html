@@ -167,7 +167,8 @@
                     <input type="text" id="tel" placeholder="numéro de téléphone" required> <br>
 
                     <br><label for="email">email</label>
-                    <input type="text" id="email" placeholder="exemple@gmail.com" required><br>
+                    <input type="email" id="email" placeholder="exemple@gmail.com" aria-describedby="email-error" required>
+                    <span id="email-error" class="error-text" aria-live="polite"></span><br>
 
                     <br><label for="mdp"> Mot de Passe:</label>
                     <input type="password" id="mdp" placeholder="Mot de Passe" required minlength="8"><br>

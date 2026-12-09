@@ -159,9 +159,9 @@ def une_reservation(identifiant, demandeur):
         return 401, {"error": "Connexion requise !"}
     reservation = trouver_reservation(identifiant)
     if reservation is None:
-        return 404, {"error": "Reservaton introuvable !"}
+        return 404, {"error": "Reservation introuvable !"}
     if not est_administrateur(demandeur) and reservation["utilisateurs"] != demandeur["utilisateurs"]:
-        return 404, {"error": "Reservaton introuvable !"}
+        return 404, {"error": "Reservation introuvable !"}
     return 200, reservation
 
 

@@ -152,7 +152,8 @@
                 <p>Pour vous connecter veuillez saisir votre identifiant</p>
 
                 <br><label for="email">Email</label>
-                <input type="text" id="email" placeholder="exemple@gmail.com" required><br>
+                <input type="email" id="email" placeholder="exemple@gmail.com" aria-describedby="email-error" required>
+                <span id="email-error" class="error-text" aria-live="polite"></span><br>
 
                 <br><label for="mdp"> Mot de Passe:</label>
                 <input type="password" id="mdp" placeholder="Mot de Passe" required><br>
