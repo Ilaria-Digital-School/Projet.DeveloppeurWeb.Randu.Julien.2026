@@ -16,8 +16,8 @@ Les composants Python permettent de gérer les différentes tables :
 -chambre.py: gestion des chambres
 -hotel.py : gestion des hôtels
 -reservation.py : gestion des réservations
--utilisateur.py: gestion des droits et des rôles
--securite.py : gestion des données
+-utilisateur.py: gestion des données
+-securite.py : gestion des droits et des rôles
 
 ------------------------------------------------------
 
@@ -42,10 +42,55 @@ Validation des entrées et sécurité SQL :
 
 Exemples de Test Unitaires:
 
--Tester l'ajout, la consultation, la modification et la suppression des hôtels.
+-Tester l'ajout, la consultation, la modification et la suppression des hôtels (admin).
 -Tester la gestion des chambres.
 -Tester la création et la modification des utilisateurs.
 -Tester les données incorrectes.
+
+------------------------------------------------------
+
+Plan de tests réalisé :
+
+Tests unitaires du back-end :
+- Vérifier le format des dates de réservation.
+- Vérifier que la date de départ est après la date d'arrivée.
+- Vérifier que le nombre d'adultes est compris entre 1 et 10.
+- Vérifier que l'adresse e-mail contient le caractère @.
+- Vérifier qu'un mot de passe contient au moins 8 caractères.
+- Vérifier qu'un utilisateur sans droit ne peut pas modifier une réservation.
+- Test de sécurité : un client connecté ne peut pas consulter la réservation d'un autre client.
+- Vérifier qu'un administrateur peut consulter toutes les réservations.
+
+Tests d'intégration avec Flask :
+- Envoyer une requête POST sur /inscription avec des données valides.
+- Envoyer une requête POST sur /connexion avec des identifiants valides ou invalides.
+- Envoyer une requête POST sur /reservations avec un client connecté.
+- Envoyer une requête GET sur /reservations/<id> avec le propriétaire de la réservation.
+- Refuser la requête GET sur /reservations/<id> si la réservation appartient à un autre client.
+- Vérifier qu'un utilisateur sans le rôle administrateur ne peut pas créer un hôtel.
+
+Organisation des tests :
+- Les tests unitaires se trouvent dans tests/test_reservation_unit.py.
+- Les tests d'intégration se trouvent dans tests/test_app_integration.py.
+- Les accès à MySQL sont simulés avec unittest.mock : les tests ne modifient pas la base de données réelle.
+- pytest est l'outil utilisé pour lancer les tests.
+
+Lancer tous les tests depuis la racine du projet :
+  py -m pytest tests -v
+
+Lancer uniquement les tests unitaires :
+  py -m pytest tests/test_reservation_unit.py -v
+
+Lancer uniquement les tests d'intégration :
+  py -m pytest tests/test_app_integration.py -v
+
+Interprétation du résultat :
+- passed : le test est conforme à la règle vérifiée.
+- failed : le comportement observé est différent du résultat attendu.
+- 401 : connexion obligatoire.
+- 403 : utilisateur connecté mais droits insuffisants.
+- 404 : ressource absente ou inaccessible pour des raisons de sécurité.
+- 409 : conflit, par exemple chambre déjà réservée sur la période.
 
 ------------------------------------------------------
 

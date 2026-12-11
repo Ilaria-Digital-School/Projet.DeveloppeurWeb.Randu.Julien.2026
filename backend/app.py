@@ -178,6 +178,10 @@ def route_profil():
 def route_modifier_profil():
     return repondre(utilisateur.modifier_profil(g.demandeur, lire_json()))
 
+@app.delete("/profil")
+def route_supprimer_compte():
+    return repondre(utilisateur.supprimer_compte(g.demandeur, lire_json()))
+
 #Affiche la liste des utilisateurs
 @app.get("/utilisateurs")
 def route_lister_utilisateurs():

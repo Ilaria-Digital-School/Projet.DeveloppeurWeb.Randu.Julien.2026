@@ -71,6 +71,12 @@ mysql -u root -p < resahotel_complet.sql
 ```
 
 The script creates the `resahotel` database, its tables, and its initial data.
+It also adds the field used to block deleted accounts. For an existing database, run this once:
+
+```sql
+ALTER TABLE utilisateur
+  ADD COLUMN compte_supprime TINYINT(1) NOT NULL DEFAULT 0;
+```
 
 ### 3. Configure environment variables
 
@@ -170,6 +176,7 @@ py reset_admin.py
 | `POST` | `/connexion` | Log in and receive a JWT |
 | `GET` | `/profil` | Logged-in user profile |
 | `PATCH` | `/profil` | Update the profile |
+| `DELETE` | `/profil` | Delete and anonymize a customer account |
 | `GET` | `/utilisateurs` | List users for administrators |
 
 Protected routes require the following HTTP header:

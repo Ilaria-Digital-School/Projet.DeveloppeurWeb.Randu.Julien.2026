@@ -5,6 +5,30 @@ font-family: 'OpenDyslexic', Verdana, sans-serif;
 background-color: white;
 }
 
+/* Accessibility: visible keyboard focus and skip link */
+
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 3px solid #000;
+    outline-offset: 3px;
+}
+
+.skip-link {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 9999;
+    padding: 0.75rem 1rem;
+    background: #fff;
+    color: #000;
+    border: 3px solid #000;
+    font-weight: bold;
+    transform: translateY(-150%);
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+
 /*-----header/footer-----*/
 
 .header{
@@ -130,7 +154,15 @@ background-color: white;
 
 
 
-#h1,
+#h2-a-propos{
+    padding: 25px;
+    margin: 25px;
+    background-color: cornflowerblue;
+    text-align: center;
+    border: solid 2px black;
+    color: black;
+}
+
 #h2,
 .titre-accueil {
     padding: 25px;

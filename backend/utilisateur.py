@@ -234,6 +234,43 @@ def modifier_profil(demandeur, donnees):
         return 409, {"error": "Cet email est deja utilisé !"}
     return un_profil(demandeur)
 
+#Permets a l'utilisateur de supprimer son compte, mais conserve l'historique des réservations et paiements
+#Allows the user to delete their account, but retains the history of reservations and payments
+
+def supprimer_compte(demandeur, donnees):
+    if demandeur is None:
+        return 401, {"error": "Connexion requise !"}
+    if demandeur.get("role") != securite.ROLE_CLIENT:
+        return 403, {"error": "Seuls les clients peuvent supprimer leur compte"}
+    if not isinstance(donnees, dict) or set(donnees) != {"mot_de_passe_actuel"}:
+        return 400, {"error": "Le mot de passe actuel est obligatoire"}
+
+    mot_de_passe = donnees["mot_de_passe_actuel"]
+    if not isinstance(mot_de_passe, str) or mot_de_passe == "":
+        return 400, {"error": "Le mot de passe actuel est obligatoire"}
+
+    lignes = lire("SELECT * FROM utilisateur WHERE utilisateurs = %s", (demandeur["utilisateurs"],))
+    if len(lignes) == 0 or lignes[0].get("compte_supprime", False):
+        return 404, {"error": "Compte introuvable"}
+    actuel = lignes[0]
+    if not mot_de_passe_correct(mot_de_passe, actuel["mot_de_passe"]):
+        return 403, {"error": "Mot de passe actuel incorrect"}
+
+    email_anonyme = "supprime+" + uuid.uuid4().hex + "@example.invalid"
+    mot_de_passe_aleatoire = bcrypt.hashpw(
+        uuid.uuid4().hex.encode("utf-8"), bcrypt.gensalt()
+    ).decode("utf-8")
+    ecrire(
+        "UPDATE utilisateur SET nom = %s, prenom = %s, email = %s, mot_de_passe = %s, "
+        "telephone = %s, genre = NULL, pays = NULL, interets = NULL, compte_supprime = 1 "
+        "WHERE utilisateurs = %s",
+        ("Compte", "supprimé", email_anonyme, mot_de_passe_aleatoire, "",
+         demandeur["utilisateurs"]),
+    )
+    return 200, {
+        "message": "Compte supprimé et informations personnelles masquées; historique conservé"
+    }
+
 
 #GET utilisateurs // Attention à ne pas le laisser sur un vrai projet, car il expose certaines informations
 #GET users // Be careful not to leave this in a real project, as it exposes certain information

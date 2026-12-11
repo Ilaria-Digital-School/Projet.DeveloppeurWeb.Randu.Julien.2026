@@ -70,6 +70,12 @@ mysql -u root -p < resahotel_complet.sql
 ```
 
 Le script crée la base `resahotel` ainsi que ses tables et ses données initiales.
+Il ajoute aussi le champ nécessaire au blocage des comptes supprimés. Pour une base déjà créée, exécutez une seule fois :
+
+```sql
+ALTER TABLE utilisateur
+  ADD COLUMN compte_supprime TINYINT(1) NOT NULL DEFAULT 0;
+```
 
 ### 3. Configurer les variables d'environnement
 
@@ -169,6 +175,7 @@ py reset_admin.py
 | `POST` | `/connexion` | Connexion et récupération du JWT |
 | `GET` | `/profil` | Profil connecté |
 | `PATCH` | `/profil` | Modification du profil |
+| `DELETE` | `/profil` | Suppression et anonymisation du compte client |
 | `GET` | `/utilisateurs` | Liste des utilisateurs pour l'administrateur |
 
 Les routes protégées utilisent l'en-tête HTTP :

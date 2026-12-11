@@ -146,6 +146,9 @@ class ResaHotelServer(BaseHTTPRequestHandler):
 
             elif morceaux == ["profil"] and methode == "PATCH":
                 statusCode, contenu = utilisateur.modifier_profil(demandeur, self.lire_json())
+
+            elif morceaux == ["profil"] and methode == "DELETE":
+                statusCode, contenu = utilisateur.supprimer_compte(demandeur, self.lire_json())
                 
             #permet de lister les utilisateurs
             elif morceaux == ["utilisateurs"] and methode == "GET":

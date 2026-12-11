@@ -25,7 +25,7 @@
     <link rel="icon" type="image/png" href="../assets/Images/favicon.png.png">
 
     <!-- Lien Canonical -->
-    <link rel="canonical" href="https://www.resahotel.com/Pages/mon-profil.html"/>
+    <link rel="canonical" href="https://www.resahotel.com/Pages/mon-profil.html">
 
 
     <title>Mon profil</title>
@@ -33,6 +33,7 @@
 </head>
 
 <body style="display:none">
+    <a class="skip-link" href="#main-content">Aller au contenu principal</a>
     <header class="header">
 
         <!-- Support -->
@@ -139,7 +140,7 @@
         </div>
     </section>
 
-    <main>
+    <main id="main-content" tabindex="-1">
 
         <!--Profil de la personne connectée (client, prestataire ou administrateur) : rempli par profil.js-->
         <section class="container-formulaire">
@@ -233,6 +234,19 @@
                     <div class="btn-container">
                         <button class="btn-envoyer" type="submit">Enregistrer</button>
                         <p id="profil-message"></p>
+                    </div>
+                </fieldset>
+
+                <fieldset class="inscription-fieldset client-seulement">
+                    <h3>Suppression du compte</h3>
+                    <p>Vos réservations et paiements seront conservés, mais vos informations personnelles seront masquées. Cette action est définitive.</p>
+                    <div>
+                        <label for="profil-suppression-mdp">Mot de passe actuel</label>
+                        <input type="password" id="profil-suppression-mdp" autocomplete="current-password">
+                    </div>
+                    <div class="btn-container">
+                        <button class="btn btn-danger" id="profil-supprimer-compte" type="button">Supprimer mon compte</button>
+                        <p id="profil-suppression-message" role="alert"></p>
                     </div>
                 </fieldset>
 

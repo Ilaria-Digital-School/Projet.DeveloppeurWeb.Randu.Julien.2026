@@ -99,6 +99,44 @@ async function gererProfil(){
         ecrire("profil-message", "profil mis a jour");
         alert("Profil mis a jour avec succés !");
     });
+
+    const boutonSuppression = document.getElementById("profil-supprimer-compte");
+    const motDePasseSuppression = document.getElementById("profil-suppression-mdp");
+    if (boutonSuppression && motDePasseSuppression) {
+        boutonSuppression.addEventListener("click", async function () {
+            if (roleConnecte() !== "client") return;
+
+            const motDePasse = motDePasseSuppression.value;
+            if (motDePasse === "") {
+                ecrire("profil-suppression-message", "Saisissez votre mot de passe actuel.");
+                motDePasseSuppression.focus();
+                return;
+            }
+            if (!window.confirm("Confirmez-vous la suppression définitive de votre compte ? Vos réservations et paiements seront conservés.")) {
+                return;
+            }
+
+            boutonSuppression.disabled = true;
+            ecrire("profil-suppression-message", "");
+            try {
+                const resultat = await appelerAPI("/profil", "DELETE", {
+                    mot_de_passe_actuel: motDePasse
+                });
+                if (!resultat.ok) {
+                    ecrire("profil-suppression-message", messageErreur(resultat));
+                    return;
+                }
+
+                deconnecter();
+                localStorage.removeItem("derniereReservation");
+                alert("Votre compte a été supprimé et vos informations personnelles masquées.");
+                window.location.href = "../index.html";
+            } finally {
+                motDePasseSuppression.value = "";
+                boutonSuppression.disabled = false;
+            }
+        });
+    }
 }
 
 gererProfil();

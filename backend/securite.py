@@ -2,6 +2,7 @@ import os
 import time
 import jwt
 from dotenv import load_dotenv
+from database import lire
 
 load_dotenv()
 
@@ -80,8 +81,11 @@ def regle_route(methode, morceaux):
             return [ROLE_CLIENT], False
         if methode in ("GET", "PUT", "PATCH", "DELETE"):
             return [ROLE_CLIENT, ROLE_ADMIN], False
-    if premier == "profil" and methode in ("GET", "PATCH"):
-        return [ROLE_CLIENT, ROLE_PRESTATAIRE, ROLE_ADMIN], False
+    if premier == "profil":
+        if methode in ("GET", "PATCH"):
+            return [ROLE_CLIENT, ROLE_PRESTATAIRE, ROLE_ADMIN], False
+        if methode == "DELETE":
+            return [ROLE_CLIENT], False
     if premier == "utilisateurs" and methode == "GET":
         return [ROLE_ADMIN], False
     return None, False
@@ -90,6 +94,14 @@ def regle_route(methode, morceaux):
 #reads the token and grants access based on the role
 def controler_acces(methode, morceaux, valeur_authorization):
     demandeur = lire_jeton(valeur_authorization)
+    if demandeur is not None:
+        comptes = lire(
+            "SELECT compte_supprime FROM utilisateur WHERE utilisateurs = %s",
+            (demandeur["utilisateurs"],),
+        )
+        if len(comptes) == 0 or comptes[0]["compte_supprime"]:
+            return None, (401, {"error": "Session invalide ou compte supprimé"})
+
     roles, soumis_a_l_interrupteur = regle_route(methode, morceaux)
     if roles is None:
         return demandeur, None

@@ -1,0 +1,207 @@
+NOTE DE CONFIGURATION
+ResaHotel.com
+
+Version : 1.0
+Date : 10 decembre 2026
+
+1. OBJET
+
+Cette note explique les prerequis, l'installation, la configuration, le
+demarrage et les controles de base du projet ResaHotel.com.
+
+ResaHotel.com est un site de reservation d'hotels en region parisienne. Le
+projet comporte un front-end en HTML, CSS et JavaScript, une API en Python,
+et une base de donnees MySQL.
+
+2. PREREQUIS
+
+- Windows (commandes ci-dessous redigees pour PowerShell).
+- Python 3.10 ou superieur, avec la commande « py » disponible.
+- MySQL demarre et accessible.
+- Un navigateur web moderne.
+- MySQL Workbench est recommande pour importer et sauvegarder la base.
+
+Les dependances Python sont listees dans requirements.txt. Elles comprennent
+Flask, mysql-connector-python, PyJWT, bcrypt et python-dotenv.
+
+3. STRUCTURE PRINCIPALE
+
+- index.html et Pages/ : pages du site.
+- assets/CSS/ et assets/Images/ : styles et images.
+- assets/js/ : scripts du navigateur, dont api.js pour l'adresse de l'API.
+- backend/ : API, acces a la base, securite et gestion des comptes.
+- resahotel_complet.sql : creation et donnees initiales de la base.
+- requirements.txt : dependances Python.
+
+Deux serveurs API sont fournis :
+- backend/server.py : serveur HTTP Python standard, port 8000.
+- backend/app.py : serveur Flask, port 5000.
+
+Ne demarrer qu'une seule de ces deux variantes a la fois.
+
+4. INSTALLATION DU PROJET
+
+Ouvrir PowerShell dans le dossier racine du projet, puis creer et activer un
+environnement virtuel :
+
+    py -m venv .venv
+    .\.venv\Scripts\Activate.ps1
+
+Installer les dependances :
+
+    py -m pip install -r requirements.txt
+
+Si l'activation de l'environnement est bloquee par la politique PowerShell,
+utiliser l'invite de commandes, ou lancer directement :
+
+    .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+
+5. CONFIGURATION DE MYSQL
+
+Demarrer MySQL, puis importer resahotel_complet.sql avec MySQL
+Workbench ou le client en ligne de commande. Le script cree la base
+« resahotel », ses tables et des donnees initiales.
+
+ATTENTION : le script SQL contient des instructions DROP TABLE IF EXISTS.
+Son execution peut supprimer puis recreer des tables existantes. Ne pas le
+reimporter sur une base contenant des donnees a conserver sans sauvegarde.
+Pour une base existante, verifier le schema avant d'executer un script SQL.
+
+6. VARIABLES D'ENVIRONNEMENT ET SECRETS
+
+Creer le fichier backend/.env avec les parametres adaptes a l'installation :
+
+    DB_HOST=127.0.0.1
+    DB_PORT=3306
+    DB_USER=root
+    DB_PASSWORD=mot_de_passe_mysql
+    DB_NAME=resahotel
+    JWT_SECRET=cle_secrete_unique_d_au_moins_32_caracteres
+
+DB_HOST, DB_PORT, DB_USER et DB_PASSWORD doivent correspondre au serveur
+MySQL local. Le nom de la base doit rester « resahotel », sauf modification
+conjointe de la base et de la configuration.
+
+JWT_SECRET doit etre une valeur privee, unique et d'au moins 32 caracteres.
+La remplacer par une valeur aleatoire avant toute mise en service partagee.
+Ne pas reutiliser un mot de passe ni publier cette cle.
+
+Le fichier .env est ignore par Git. Ne pas le versionner, l'envoyer ou
+le partager dans des captures d'ecran. Les fichiers d'exemple ou
+de documentation ne doivent contenir aucune valeur secrete reelle.
+
+7. DEMARRAGE EN LOCAL
+
+7.1 API sans Flask (port 8000)
+
+Dans une premiere fenetre PowerShell :
+
+    cd backend
+    py server.py
+
+L'API est alors accessible sur http://localhost:8000.
+
+7.2 API avec Flask (port 5000)
+
+Dans une premiere fenetre PowerShell :
+
+    cd backend
+    py app.py
+
+L'API est alors accessible sur http://localhost:5000. Dans ce cas, modifier
+la constante API_URL dans assets/js/api.js pour indiquer :
+
+    const API_URL = "http://localhost:5000";
+
+La valeur du projet est initialement configuree pour le serveur sans Flask
+(port 8000). Pour revenir a cette variante, remettre l'URL sur le port 8000.
+
+7.3 Site web
+
+Dans une deuxieme fenetre PowerShell, depuis le dossier racine du projet :
+
+    py -m http.server 5500
+
+Ouvrir ensuite http://localhost:5500 dans le navigateur.
+
+Les deux serveurs doivent rester lances pendant l'utilisation du site. Pour
+les arreter, revenir dans leurs fenetres et appuyer sur Ctrl+C.
+
+8. COMPTES ET ACCES
+
+Les roles disponibles sont client, prestataire et admin. Les droits sont
+verifies par l'API et les routes protegees utilisent un jeton JWT transmis
+dans l'en-tete HTTP Authorization sous la forme :
+
+    Authorization: Bearer <jeton_jwt>
+
+Les jetons expirent apres une heure. Pour creer un compte administrateur,
+lancer le script interactif depuis le dossier backend :
+
+    py admin.py
+
+Pour modifier le mot de passe d'un compte administrateur existant :
+
+    py reset_admin.py
+
+Ces scripts demandent une connexion fonctionnelle a MySQL et ne doivent etre
+utilises que par une personne autorisee.
+
+9. VERIFICATIONS APRES INSTALLATION
+
+- Verifier que MySQL est demarre et que les identifiants de backend/.env sont
+  corrects.
+- Depuis le dossier backend, lancer le test de connexion :
+
+    py database.py
+
+  Le message « Connexion à MySQL réussie ! » confirme la connexion.
+- Demarrer l'API et ouvrir http://localhost:8000/ (ou le port 5000 pour
+  Flask). Une reponse JSON de bienvenue doit apparaitre.
+- Demarrer le serveur du front-end et ouvrir http://localhost:5500.
+- Tester l'inscription et la connexion avec un compte de test, puis verifier
+  les fonctions correspondant a son role.
+
+10. SAUVEGARDE ET RESTAURATION
+
+Effectuer regulierement une sauvegarde de la base avec MySQL Workbench ou
+mysqldump. Conserver les sauvegardes dans un emplacement protege et distinct
+du dossier public du site.
+
+Avant de restaurer une sauvegarde, verifier le nom de la base et le contenu
+du fichier SQL. Tester si possible la restauration sur une base distincte.
+Ne pas restaurer par-dessus des donnees utiles sans sauvegarde prealable.
+
+11. SECURITE ET MISE EN PRODUCTION
+
+Les serveurs integres lances par server.py, app.py et « py -m http.server »
+sont prevus pour le developpement local, pas pour une exposition en
+production. Pour une mise en production, definir une architecture serveur
+adaptee, HTTPS, des controles d'acces reseau et des procedures de sauvegarde.
+Ne pas exposer directement MySQL sur Internet.
+
+Avant une mise en production :
+- remplacer les mots de passe et secrets de developpement ;
+- creer un compte MySQL limite aux besoins de l'application plutot que
+  d'utiliser le compte root ;
+- verifier les autorisations, les origines CORS et l'URL de l'API ;
+- ne pas activer le mode de debogage ni publier les fichiers .env ;
+- proteger les donnees personnelles et les sauvegardes ;
+- mettre a jour et verifier les dependances.
+
+12. DEPANNAGE
+
+- Erreur de connexion MySQL : verifier que le service est demarre, puis
+  controler DB_HOST, DB_PORT, DB_USER, DB_PASSWORD et DB_NAME dans
+  backend/.env.
+- Erreur indiquant que JWT_SECRET est manquante ou trop courte : definir une
+  cle privee d'au moins 32 caracteres dans backend/.env.
+- Le navigateur indique que l'API est injoignable : verifier que le serveur
+  API est demarre et que API_URL dans assets/js/api.js correspond au port
+  utilise (8000 ou 5000).
+- Le port est deja utilise : arreter le programme occupant le port ou
+  configurer un autre port en mettant a jour les scripts et API_URL de facon
+  coherente.
+- Module Python manquant : activer .venv puis relancer
+  « py -m pip install -r requirements.txt ».
+

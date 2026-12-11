@@ -3,47 +3,66 @@ Exercice C5 Mettre en place une base de données relationnelle
 ------------------------------------------------------
 MLD:
 
-Utilisateur = (utilisateurs VARCHAR(50), nom VARCHAR(50), prenom VARCHAR(50), email VARCHAR(100), mot_de_passe VARCHAR(255), telephone VARCHAR(50), interets VARCHAR(50), pays VARCHAR(50), genre VARCHAR(50), role VARCHAR(50));
+Utilisateur = (utilisateurs VARCHAR(50) PK, nom VARCHAR(50), prenom VARCHAR(50), email VARCHAR(100) UNIQUE, mot_de_passe VARCHAR(255), telephone VARCHAR(50), role VARCHAR(20), genre VARCHAR(20), pays VARCHAR(50), interets VARCHAR(255), compte_supprime TINYINT(1));
 
-Chambre = (chambre VARCHAR(50), hotel VARCHAR(50), numero VARCHAR(50), type VARCHAR(50), capacite INT, tarif DECIMAL(15,2), description VARCHAR(50));
+Hotel = (hotel VARCHAR(50) PK, nom VARCHAR(50) UNIQUE, nombre_etoiles INT, description TEXT, adresse VARCHAR(50) UNIQUE, code_postale VARCHAR(50), ville VARCHAR(50), pays VARCHAR(50), image VARCHAR(255), prestataire VARCHAR(50) #utilisateurs);
 
-Reservation = (reservation VARCHAR(50), date_arrivee DATE, date_depart DATE, nombre_adulte INT, nombre_enfant INT, montant_total DECIMAL(15,2), statut VARCHAR(50), #(chambre, hotel), #utilisateurs);
+Chambre = (chambre VARCHAR(50), hotel VARCHAR(50) #hotel, numero VARCHAR(50), type VARCHAR(50), capacite INT, tarif DECIMAL(15,2), description TEXT, image VARCHAR(255), PK(chambre, hotel));
 
-Paiement = (paiement VARCHAR(50), montant DECIMAL(15,2), date_paiement DATE, statut VARCHAR(50), moyen_paiement VARCHAR(50), #reservation);
+Reservation = (reservation VARCHAR(50) PK, date_arrivee DATE, date_depart DATE, nombre_adulte INT, nombre_enfant INT, montant_total DECIMAL(15,2), statut VARCHAR(50), chambre VARCHAR(50), hotel VARCHAR(50), utilisateurs VARCHAR(50), #(chambre, hotel), #utilisateurs);
 
-Hotel = (hotel VARCHAR(50), nom VARCHAR(50), adresse VARCHAR(50), ville VARCHAR(50), code_postale VARCHAR(50), pays VARCHAR(50), nombre_etoiles INT, description VARCHAR(500), prestataire VARCHAR(50), #(chambre, hotel_1));
+Paiement = (paiement VARCHAR(50) PK, montant DECIMAL(15,2), date_paiement DATE, statut VARCHAR(50), moyen_paiement VARCHAR(50), reservation VARCHAR(50) UNIQUE #reservation);
 
-Avis = (avis VARCHAR(50), note INT, commentaire VARCHAR(50), date_avis DATE, #hotel, #utilisateurs);
+Avis = (avis VARCHAR(50) PK, note INT, commentaire VARCHAR(100), date_avis DATE, hotel VARCHAR(50) #hotel, utilisateurs VARCHAR(50) #utilisateurs);
 
 ------------------------------------------------------
 
 LDD:
 
 CREATE TABLE Utilisateur(
-   utilisateurs VARCHAR(50),
+   utilisateurs VARCHAR(50) NOT NULL,
    nom VARCHAR(50) NOT NULL,
-   prenom VARCHAR(50),
-   email VARCHAR(100),
+   prenom VARCHAR(50) NOT NULL,
+   email VARCHAR(100) NOT NULL,
    mot_de_passe VARCHAR(255) NOT NULL,
-   telephone VARCHAR(50),
-   interets VARCHAR(50),
-   pays VARCHAR(50),
-   genre VARCHAR(50),
-   role VARCHAR(50) NOT NULL,
+   telephone VARCHAR(50) NOT NULL,
+   role VARCHAR(20) NOT NULL DEFAULT 'client',
+   genre VARCHAR(20) DEFAULT NULL,
+   pays VARCHAR(50) DEFAULT NULL,
+   interets VARCHAR(255) DEFAULT NULL,
+   compte_supprime TINYINT(1) NOT NULL DEFAULT 0,
    PRIMARY KEY(utilisateurs),
-   UNIQUE(email),
-   UNIQUE(mot_de_passe)
+   UNIQUE(email)
+);
+
+CREATE TABLE Hotel(
+   hotel VARCHAR(50) NOT NULL,
+   nom VARCHAR(50) NOT NULL,
+   nombre_etoiles INT NOT NULL,
+   description TEXT,
+   adresse VARCHAR(50) NOT NULL,
+   code_postale VARCHAR(50) DEFAULT NULL,
+   ville VARCHAR(50) DEFAULT NULL,
+   pays VARCHAR(50) DEFAULT NULL,
+   image VARCHAR(255) DEFAULT NULL,
+   prestataire VARCHAR(50) DEFAULT NULL,
+   PRIMARY KEY(hotel),
+   UNIQUE(nom),
+   UNIQUE(adresse),
+   FOREIGN KEY(prestataire) REFERENCES Utilisateur(utilisateurs) ON DELETE SET NULL
 );
 
 CREATE TABLE Chambre(
-   chambre VARCHAR(50),
-   hotel VARCHAR(50),
+   chambre VARCHAR(50) NOT NULL,
+   hotel VARCHAR(50) NOT NULL,
    numero VARCHAR(50),
    type VARCHAR(50),
    capacite INT,
    tarif DECIMAL(15,2),
-   description VARCHAR(50),
-   PRIMARY KEY(chambre, hotel)
+   description TEXT,
+   image VARCHAR(255) DEFAULT NULL,
+   PRIMARY KEY(chambre, hotel),
+   FOREIGN KEY(hotel) REFERENCES Hotel(hotel)
 );
 
 CREATE TABLE Reservation(
@@ -63,7 +82,7 @@ CREATE TABLE Reservation(
 );
 
 CREATE TABLE Paiement(
-   paiement VARCHAR(50),
+   paiement VARCHAR(50) NOT NULL,
    montant DECIMAL(15,2) NOT NULL,
    date_paiement DATE,
    statut VARCHAR(50) NOT NULL,
@@ -74,29 +93,10 @@ CREATE TABLE Paiement(
    FOREIGN KEY(reservation) REFERENCES Reservation(reservation)
 );
 
-CREATE TABLE Hotel(
-   hotel VARCHAR(50),
-   nom VARCHAR(50) NOT NULL,
-   adresse VARCHAR(50) NOT NULL,
-   ville VARCHAR(50),
-   code_postale VARCHAR(50),
-   pays VARCHAR(50),
-   nombre_etoiles INT,
-   description VARCHAR(500),
-   prestataire VARCHAR(50) NOT NULL,
-   chambre VARCHAR(50) NOT NULL,
-   hotel_1 VARCHAR(50) NOT NULL,
-   PRIMARY KEY(hotel),
-   UNIQUE(nom),
-   UNIQUE(adresse),
-   UNIQUE(prestataire),
-   FOREIGN KEY(chambre, hotel_1) REFERENCES Chambre(chambre, hotel)
-);
-
 CREATE TABLE Avis(
-   avis VARCHAR(50),
+   avis VARCHAR(50) NOT NULL,
    note INT,
-   commentaire VARCHAR(50),
+   commentaire VARCHAR(100),
    date_avis DATE,
    hotel VARCHAR(50) NOT NULL,
    utilisateurs VARCHAR(50) NOT NULL,
@@ -104,6 +104,9 @@ CREATE TABLE Avis(
    FOREIGN KEY(hotel) REFERENCES Hotel(hotel),
    FOREIGN KEY(utilisateurs) REFERENCES Utilisateur(utilisateurs)
 );
+
+-- Dans le dump original, compte_supprime est ajoutée après la création de
+-- Utilisateur avec ALTER TABLE. Elle est incluse ici pour présenter la structure finale.
 
 ------------------------------------------------------
 Tables Principales:
@@ -130,25 +133,31 @@ idem pour un prestataire, il ne peut pas voir un autre hôtel que le sien.
 
 Différentes fonctions utilisées lors de la création de la base de données :
 
+-- Ces INSERT sont des exemples : ne pas les rejouer après l'import du dump,
+-- car les identifiants existent déjà dans la base.
+
 -SELECT * FROM resahotel.reservation;
 
 -INSERT INTO avis
 (avis, note, commentaire, date_avis, hotel, utilisateurs)
 VALUES
-("A001", 15/20, "Séjour excellent, hôtel tres propre","2026-09-29",  "H006","U002"),
-("A002", 18/20, "Hôtel Fantastique et merveilleux, personnel au TOP!","2026-09-30",  "H016","U001"),
-("A003", 13/20, "Hôtel idéalement bien placé, accueil au top mais un peu bruyant","2026-09-28",  "H008","U003"),
-("A004", 17/20 , "Hôtel trés bien situé, proche Montparnass et des commerces, je recommande !","2026-09-29",  "H001","U002");
+("A001", 1, "Séjour excellent, hôtel tres propre","2026-09-29",  "H006","U002"),
+("A002", 1, "Hôtel Fantastique et merveilleux, personnel au TOP!","2026-09-30",  "H016","U001"),
+("A003", 1, "Hôtel idéalement bien placé, accueil au top mais un peu bruyant","2026-09-28",  "H008","U003"),
+("A004", 1, "Hôtel trés bien situé, proche Montparnass et des commerces, je recommande !","2026-09-29",  "H001","U002");
 
+-- Remplacer ce placeholder par un vrai hash bcrypt produit par l'application.
+-- Ne jamais enregistrer un mot de passe en clair.
 -INSERT INTO utilisateur
-(utilisateurs, nom, prenom, email, mot_de_passe, telephone)
+(utilisateurs, nom, prenom, email, mot_de_passe, telephone, role)
 VALUES
 (
     'U001',
     'Dupont',
     'Jean',
     'jean.dupont@gmail.com',
-    'MotDePasse123',
-    '0612345678'
-),
+    '$2b$12$REMPLACER_PAR_UN_HASH_BCRYPT_VALIDE',
+    '0612345678',
+    'client'
+);
 
