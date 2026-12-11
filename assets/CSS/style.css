@@ -1,11 +1,11 @@
-/*Body*/
+/* Corps de la page / Body */
 
 body{
-font-family: 'OpenDyslexic', Verdana, sans-serif;
+font-family: 'OpenDyslexic', sans-serif;
 background-color: white;
 }
 
-/* Accessibility: visible keyboard focus and skip link */
+/* Accessibilité : focus clavier visible et lien d'évitement / Accessibility: visible keyboard focus and skip link */
 
 :where(a, button, input, select, textarea, [tabindex]):focus-visible {
     outline: 3px solid #000;
@@ -29,7 +29,7 @@ background-color: white;
     transform: translateY(0);
 }
 
-/*-----header/footer-----*/
+/* En-tête et pied de page / Header and footer */
 
 .header{
 
@@ -55,7 +55,7 @@ background-color: white;
     border: solid white;
 }
 
-/*Bouton Scroll*/
+/* Bouton de retour en haut / Back-to-top button */
 
 .scroll-top{
     position: sticky;
@@ -69,7 +69,7 @@ background-color: white;
     
 }
 
-/* SUPPORT */
+/* Assistance / Support */
 
 .support{
     display:flex;
@@ -107,7 +107,7 @@ background-color: white;
     font-size:15px;
 }
 
-/* MENU DROIT */
+/* Menu à droite / Right-hand menu */
 
 .menu{
     width:120px;
@@ -174,7 +174,7 @@ background-color: white;
 }
 
 
-/*Footer*/
+/* Pied de page / Footer */
 
 footer{
 
@@ -234,7 +234,7 @@ footer{
     color: green;
 }
 
-/*Réseaux Sociaux*/
+/* Réseaux sociaux / Social media */
 
 .social{
 
@@ -263,7 +263,7 @@ footer{
 }
 
 
-/*Newsletters*/
+/* Formulaire d'inscription à la newsletter / Newsletter sign-up form */
 
 .newsletter{
     display:flex;
@@ -294,7 +294,7 @@ footer{
 
 
 
-/*Zone Copyright*/
+/* Zone de copyright / Copyright section */
 
 .footer-bottom{
     border-top:2px solid black;
@@ -328,14 +328,14 @@ footer{
     color:green;
 }
 
-/*Carousel*/
+/* Carrousel / Carousel */
 
 .carousel-inner{
     height: 100%;
 }
  
 .carousel {
-    position: relative; /*Référence pour notre recherche*/
+    position: relative; /* Référence de positionnement / Positioning reference */
 }
 
 .recherche-carou{
@@ -366,7 +366,7 @@ footer{
     font-weight:bold;
 }
 
-/*Votre Choix */
+/* Choix des options / Option selection */
 
 .radio-grid{
     display:grid;
@@ -377,7 +377,7 @@ footer{
 
 }
 
-/*Ou*/
+/* Champ de destination / Destination field */
 
 .destination{
     width:100%;
@@ -387,7 +387,7 @@ footer{
 
 }
 
-/*Quand + Calendar*/
+/* Dates et calendrier / Dates and calendar */
 
 .dates{
     display:flex;
@@ -421,7 +421,7 @@ footer{
     color:black;
 }
 
-/* Composition de la Chambre*/
+/* Composition de la chambre / Room occupancy */
 
 .qui{
     display:flex;
@@ -479,7 +479,7 @@ button:hover{
     border-radius: 10px;
 }
  
-/*Notre selection du moment*/ 
+/* Sélection du moment / Featured selection */
 
 .flex-container-1{
     display: flex;
@@ -527,7 +527,7 @@ color: black;
     background-color: green;
 }
 
-/*Les meilleurs hôtels*/
+/* Meilleurs hôtels / Top hotels */
 
 
 .article-2{
@@ -545,7 +545,7 @@ background-color: cornflowerblue;
     text-decoration: underline;
 }
 
-/*Pourquoi nous choisir*/
+/* Pourquoi nous choisir / Why choose us */
 
 
 .article-3{
@@ -571,7 +571,7 @@ background-color: cornflowerblue;
 }
 
 
-/*Page A Propos de nous*/
+/* Page À propos / About page */
 
 
 
@@ -587,7 +587,7 @@ color: black;
 
 
 
-/*Maps*/
+/* Cartes et cartes intégrées / Maps and embedded maps */
 
 .maps{
 box-sizing: border-box;
@@ -612,9 +612,9 @@ justify-content: center;
     aspect-ratio: 4 / 3;
 }
 
-/*Page Formulaire d'inscription*/
+/* Page du formulaire d'inscription / Sign-up form page */
 
-/* formulaire*/
+/* Styles généraux des formulaires / General form styles */
 
 .color-text{
     color: black;
@@ -642,18 +642,113 @@ justify-content: center;
 .admin-page {
     flex-direction: column;
     align-items: stretch;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.admin-page > .titre-accueil {
+    margin: 0 0 20px;
 }
 
 .admin-page > p {
-    margin: 0 25px 20px;
+    margin: 0 0 20px;
 }
 
+/* Quatre colonnes sur grand écran ; les colonnes sont réduites sous les points de rupture.
+   Four columns on large screens; the number of columns decreases at smaller breakpoints. */
 .admin-page > .admin-onglets {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 10px;
-    margin: 0 25px 25px;
+    margin: 0 0 25px;
+}
+
+.admin-page > .admin-onglets .btn {
+    min-width: 0;
+    min-height: 44px;
+    white-space: normal;
+}
+
+.admin-page > section {
+    width: 100%;
+    min-width: 0;
+    margin-bottom: 24px;
+}
+
+/* Chaque tableau garde sa largeur minimale et défile horizontalement sans élargir la page.
+   Each table keeps a readable minimum width and scrolls horizontally without widening the page. */
+.admin-table-wrapper {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+.admin-table-wrapper > .table {
+    min-width: 720px;
+    margin-bottom: 0;
+    vertical-align: middle;
+}
+
+/* Aligne les commandes de pagination sous le tableau et permet leur retour à la ligne.
+   Aligns pagination controls below the table and lets them wrap on narrow screens. */
+.admin-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+/* Cache la barre de pagination quand une seule page suffit.
+   Hides the pagination bar when only one page is needed. */
+.admin-pagination[hidden] {
+    display: none;
+}
+
+/* Maintient une zone tactile confortable pour les boutons.
+   Keeps the buttons large enough for comfortable touch interaction. */
+.admin-pagination .btn {
+    min-height: 44px;
+}
+
+/* Réserve une largeur stable à l'indication de la page actuelle.
+   Reserves a stable width for the current-page indicator. */
+.admin-pagination-info {
+    min-width: 100px;
+}
+
+.admin-page #admin-edition {
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+.admin-page #admin-edition form > div {
+    margin-bottom: 16px;
+    text-align: left;
+}
+
+.admin-page #admin-edition label {
+    display: block;
+    margin-bottom: 6px;
+    text-decoration: none;
+}
+
+.admin-page #admin-edition input,
+.admin-page #admin-edition textarea,
+.admin-page #admin-edition select {
+    box-sizing: border-box;
+    max-width: 100%;
+}
+
+.admin-page #admin-edition form > button {
+    margin: 4px;
 }
     
 label{
@@ -691,7 +786,7 @@ select {
     background-color: green;
 }
 
-/*Contact*/
+/* Formulaire de contact / Contact form */
 
 .formulaire {
     box-sizing: border-box;
@@ -721,7 +816,7 @@ select {
 }
 
 
-/*Votre compte */
+/* Compte et réservations du client / Account and customer bookings */
 
 .connexion{
 
@@ -788,7 +883,7 @@ select {
     }
 }
 
-/*Page CGU*/
+/* Page des conditions générales / Terms and conditions page */
 
 
 .info{
@@ -806,9 +901,9 @@ color: black;
     text-decoration: underline;
 }
 
-/*Pages Nos Hôtels*/
+/* Pages des hôtels / Hotel pages */
 
-/*Pages Carriere*/
+/* Page Carrière / Careers page */
 
 .article-4{
 border-radius:10px;
@@ -825,7 +920,7 @@ background-color: cornflowerblue;
 }
 
 
-/*Page Nos Hôtels*/
+/* Page de sélection des hôtels / Hotel selection page */
 .page{
     display:flex;
     flex-wrap: wrap;
@@ -913,7 +1008,9 @@ background-color: cornflowerblue;
     height: 70vh;
 }
 .sidebar-2{
+    box-sizing:border-box;
     width:40%;
+    max-width:100%;
     border: 1px solid black;
     text-align: center;
     padding: 20px;
@@ -921,7 +1018,7 @@ background-color: cornflowerblue;
     background-color: cornflowerblue;
     border-radius: 5px;
     min-height: 50vh;
-    height: 70vh;
+    height: auto;
 }
 .sidebar-2 h2{
     text-decoration: underline;
@@ -962,14 +1059,17 @@ background-color: cornflowerblue;
     border-radius: 5px;
 }
 
-/*Les Avis*/
+/* Avis clients / Customer reviews */
 
 .avis {
+    box-sizing:border-box;
+    max-width:100%;
     background:white;
     border-radius: 10px;
     border: solid black;
     padding: 20px;
     margin: 10px;
+    overflow-wrap:anywhere;
 }
 
 .etoile i{
@@ -1002,7 +1102,7 @@ background-color: cornflowerblue;
 
 }
 
-/*Page Paiement*/
+/* Page de paiement / Payment page */
 .message-erreur {
     color: #b00020;
 }
@@ -1159,6 +1259,16 @@ background-color: cornflowerblue;
         max-width:640px;
         margin:0;
     }
+
+    .admin-page {
+        padding: 20px 16px;
+    }
+
+    /* Deux colonnes d'onglets sur tablette et mobile.
+       Two tab columns on tablets and mobile. */
+    .admin-page > .admin-onglets {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
 @media (max-width: 576px){
@@ -1178,9 +1288,31 @@ background-color: cornflowerblue;
     .btn-paiement{
         width:100%;
     }
+
+    .admin-page {
+        padding: 16px 12px;
+    }
+
+    .admin-page > .titre-accueil {
+        padding: 18px 12px;
+        margin-bottom: 16px;
+    }
+
+    .admin-page > .admin-onglets {
+        gap: 8px;
+        margin-bottom: 20px;
+    }
 }
 
-/*Concerne la vérification des mots de passe dans le formulaire*/
+@media (max-width: 360px) {
+    /* Une colonne sur les très petits écrans pour éviter les libellés tassés.
+       A single column on very small screens prevents cramped tab labels. */
+    .admin-page > .admin-onglets {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Vérification du mot de passe dans les formulaires / Password validation in forms */
 
 
 .error-text{

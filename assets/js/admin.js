@@ -1,4 +1,8 @@
 let donnees = { hotels: [], chambres: [], reservations: [], utilisateurs: [] };
+// Nombre de lignes affichées par page et page courante indépendante pour chaque tableau.
+// Rows displayed per page and an independent current page for each table.
+const LIGNES_PAR_PAGE = 10;
+const pagesAdmin = { hotels: 1, chambres: 1, reservations: 1, utilisateurs: 1 };
 
 const CHAMPS_HOTEL = [
     {nom: "nom", libelle: "Nom" },
@@ -48,6 +52,49 @@ function tableau(entetes, lignes) {
         table.appendChild(ligne);
     });
     return table;
+}
+
+function afficherTableauAvecPagination(nom, id, entetes, lignes, actualiser) {
+    const nombrePages = Math.max(1, Math.ceil(lignes.length / LIGNES_PAR_PAGE));
+    // Garde la page courante dans les limites si le nombre de lignes change.
+    // Keeps the current page in range if the number of rows changes.
+    const pageActuelle = Math.min(pagesAdmin[nom], nombrePages);
+    pagesAdmin[nom] = pageActuelle;
+
+    // Affiche uniquement les lignes correspondant à la page courante.
+    // Displays only the rows belonging to the current page.
+    const debut = (pageActuelle - 1) * LIGNES_PAR_PAGE;
+    afficherDans(id, tableau(entetes, lignes.slice(debut, debut + LIGNES_PAR_PAGE)));
+
+    const pagination = document.getElementById("pagination-" + nom);
+    pagination.innerHTML = "";
+    pagination.hidden = nombrePages <= 1;
+    if (pagination.hidden) return;
+
+    // Les boutons changent de page puis reconstruisent le tableau et la pagination.
+    // The buttons change page, then rebuild the table and pagination controls.
+    const precedent = creerElement("button", "Précédent", "btn btn-outline-primary");
+    precedent.type = "button";
+    precedent.disabled = pageActuelle === 1;
+    precedent.addEventListener("click", function () {
+        pagesAdmin[nom]--;
+        actualiser();
+    });
+
+    const indication = creerElement("span", "Page " + pageActuelle + " sur " + nombrePages, "admin-pagination-info");
+    indication.setAttribute("aria-live", "polite");
+
+    const suivant = creerElement("button", "Suivant", "btn btn-outline-primary");
+    suivant.type = "button";
+    suivant.disabled = pageActuelle === nombrePages;
+    suivant.addEventListener("click", function () {
+        pagesAdmin[nom]++;
+        actualiser();
+    });
+
+    pagination.appendChild(precedent);
+    pagination.appendChild(indication);
+    pagination.appendChild(suivant);
 }
 
 function rangeeActions(...boutons) {
@@ -156,7 +203,7 @@ function afficherHotels() {
                     modifs => appelerAPI("/hotels/" + encodeURIComponent(h.hotel), "PATCH", modifs))),
                 boutonAction("supprimer", "btn-danger", () => supprimer("supprimer l'hôtel << " + h.nom + " >> ?", "/hotels/" + encodeURIComponent(h.hotel))))];
     });
-    afficherDans("admin-hotels", tableau(["Id", "Nom", "Ville", "Etoiles", "Ajouté par", "Actions"], lignes));
+    afficherTableauAvecPagination("hotels", "admin-hotels", ["Id", "Nom", "Ville", "Etoiles", "Ajouté par", "Actions"], lignes, afficherHotels);
 }
 
 function afficherChambres() {
@@ -171,7 +218,7 @@ function afficherChambres() {
             modifs => appelerAPI(chemin, "PATCH", modifs))),
             boutonAction("supprimer", "btn-danger", () => supprimer("supprimer la chambre " + c.chambre + " ?", chemin)))];
     });
-    afficherDans("admin-chambres", tableau(["Hôtel", "Chambre", "N°", "Type", "Capacité", "Tarif / nuit", "Actions"], lignes));
+    afficherTableauAvecPagination("chambres", "admin-chambres", ["Hôtel", "Chambre", "N°", "Type", "Capacité", "Tarif / nuit", "Actions"], lignes, afficherChambres);
 }
 
 function afficherReservation() {
@@ -186,12 +233,12 @@ function afficherReservation() {
                     modifs => appelerAPI(chemin, "PATCH", modifs))),
                     boutonAction("Supprimer", "btn-danger", () => supprimer("supprimer la reservation de " + client + " ?", chemin)))];
     });
-    afficherDans("admin-reservations", tableau(["Client", "Hôtel et Chambre", "Séjour", "Personnes", "Montant", "Statut", "Actions"], lignes));
+    afficherTableauAvecPagination("reservations", "admin-reservations", ["Client", "Hôtel et Chambre", "Séjour", "Personnes", "Montant", "Statut", "Actions"], lignes, afficherReservation);
 }
 
 function afficherUtilisateurs() {
     const lignes = donnees.utilisateurs.map(u => [u.prenom + " " + u.nom, u.email, u.telephone, u.role]);
-    afficherDans("admin-utilisateurs", tableau(["Nom", "Email", "Téléphone", "Rôle"], lignes));
+    afficherTableauAvecPagination("utilisateurs", "admin-utilisateurs", ["Nom", "Email", "Téléphone", "Rôle"], lignes, afficherUtilisateurs);
 }
 
 //Chargement 

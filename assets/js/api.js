@@ -47,8 +47,8 @@ async function appelerAPI(chemin, methode = "GET", corps = null) {
     
 }
 //permet de transmettre un message d'erreur lisible à l'utilisateur
-
 //allows a readable error message to be conveyed to the user
+
 function messageErreur(resultat) {
     const d = resultat.donnees;
     let message = d.error || "Erreur inconnue !";

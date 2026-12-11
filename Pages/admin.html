@@ -148,7 +148,7 @@
             <h2 class="h2 titre-accueil">Administration</h2>
             <p>Vous voyez ici les hôtels et chambres ajoutés par les prestataires, toutes les réservations des clients et les comptes.</p>
 
-            <div class="admin-onglets">
+            <div class="admin-onglets" role="group" aria-label="Sections d'administration">
                 <button type="button" class="btn btn-outline-primary" data-onglet="hotels" id="onglet-compte-hotels">Hôtels</button>
                 <button type="button" class="btn btn-outline-primary" data-onglet="chambres" id="onglet-compte-chambres">Chambres</button>
                 <button type="button" class="btn btn-outline-primary" data-onglet="reservations" id="onglet-compte-reservations">Réservations</button>
@@ -157,22 +157,26 @@
 
             <section id="section-hotels">
                 <h3>Hôtels</h3>
-                <div id="admin-hotels" style="overflow-x: auto"></div>
+                <div id="admin-hotels" class="admin-table-wrapper" role="region" aria-label="Tableau des hôtels" tabindex="0"></div>
+                <nav id="pagination-hotels" class="admin-pagination" aria-label="Pagination des hôtels" hidden></nav>
             </section>
 
             <section id="section-chambres">
                 <h3>Chambres</h3>
-                <div id="admin-chambres" style="overflow-x: auto"></div>
+                <div id="admin-chambres" class="admin-table-wrapper" role="region" aria-label="Tableau des chambres" tabindex="0"></div>
+                <nav id="pagination-chambres" class="admin-pagination" aria-label="Pagination des chambres" hidden></nav>
             </section>
 
             <section id="section-reservations">
                 <h3>Réservations des clients</h3>
-                <div id="admin-reservations" style="overflow-x: auto"></div>
+                <div id="admin-reservations" class="admin-table-wrapper" role="region" aria-label="Tableau des réservations" tabindex="0"></div>
+                <nav id="pagination-reservations" class="admin-pagination" aria-label="Pagination des réservations" hidden></nav>
             </section>
 
             <section id="section-utilisateurs">
                 <h3>Comptes (lecture seule)</h3>
-                <div id="admin-utilisateurs" style="overflow-x: auto"></div>
+                <div id="admin-utilisateurs" class="admin-table-wrapper" role="region" aria-label="Tableau des utilisateurs" tabindex="0"></div>
+                <nav id="pagination-utilisateurs" class="admin-pagination" aria-label="Pagination des utilisateurs" hidden></nav>
             </section>
 
             <div id="admin-edition"></div>
