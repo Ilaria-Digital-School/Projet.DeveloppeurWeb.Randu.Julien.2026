@@ -1000,12 +1000,15 @@ background-color: cornflowerblue;
     text-decoration: underline;
 }
 .content-2{
+    box-sizing:border-box;
     width:50%;
+    max-width:100%;
     border: 1px solid black;
     text-align: center;
     background-color: cornflowerblue;
     border-radius: 5px;
-    height: 70vh;
+    min-height: 70vh;
+    height: auto;
 }
 .sidebar-2{
     box-sizing:border-box;
